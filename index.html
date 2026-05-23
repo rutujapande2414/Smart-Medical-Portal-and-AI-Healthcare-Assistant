@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthAgent – AI Healthcare Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <span class="logo-text">HealthAgent</span>
+    <span class="logo-badge">AI</span>
+  </div>
+  <div class="patient-card">
+    <div class="pat-av-wrap">
+      <div class="pat-av" id="pat-av">RP</div>
+      <div class="pat-online"></div>
+    </div>
+    <div class="pat-info">
+      <p class="pat-name" id="pat-name">Rutuja Pande</p>
+      <p class="pat-id">ID: #HA-2024-0042</p>
+    </div>
+    <button class="sw-btn" onclick="showModal()" title="Switch patient">↺</button>
+  </div>
+  <div class="vitals">
+    <div class="vit"><span class="vit-ic">❤️</span><span class="vit-v">72</span><span class="vit-l">BPM</span></div>
+    <div class="vit-div"></div>
+    <div class="vit"><span class="vit-ic">🩸</span><span class="vit-v">120/80</span><span class="vit-l">mmHg</span></div>
+    <div class="vit-div"></div>
+    <div class="vit"><span class="vit-ic">🌡️</span><span class="vit-v">98.6°</span><span class="vit-l">°F</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <button class="nav-item active" onclick="switchTab('chat', this)">💬&nbsp; AI Chat</button>
+    <button class="nav-item" onclick="switchTab('profile', this)">👤&nbsp; Patient Profile</button>
+    <button class="nav-item" onclick="switchTab('records', this)">📋&nbsp; Medical Records</button>
+    <button class="nav-item" onclick="switchTab('meds', this)">💊&nbsp; Medications</button>
+    <button class="nav-item" onclick="switchTab('appts', this)">📅&nbsp; Appointments</button>
+  </nav>
+  <div class="qp-wrap">
+    <p class="sec-lbl">Quick Prompts</p>
+    <button class="qp-btn" onclick="sq('I have been feeling fatigue, increased thirst, and frequent urination. Analyze my symptoms given my diabetic profile.')">🩺 Symptom Analysis</button>
+    <button class="qp-btn" onclick="sq('Check interactions between Metformin, Lisinopril, Atorvastatin and Aspirin for my profile.')">💊 Med Interactions</button>
+    <button class="qp-btn" onclick="sq('Give me step-by-step first aid instructions for a minor cut or wound.')">🩹 First Aid Guide</button>
+    <button class="qp-btn" onclick="sq('Prepare me for my upcoming endocrinology appointment on Jan 14. What questions should I ask Dr. Sharma?')">📅 Prep Appointment</button>
+    <button class="qp-btn" onclick="sq('Give me a personalized diabetic and hypertension-friendly wellness and diet plan.')">🌿 Wellness Plan</button>
+  </div>
+  <div class="sb-footer">
+    <span class="enc-b">🔒 Encrypted</span>
+    <span class="hipaa-b">HIPAA</span>
+  </div>
+</aside>
+
+<main class="main-panel">
+  <header class="topbar">
+    <div>
+      <h1 class="pg-title" id="pg-title">AI Health Assistant</h1>
+      <span class="pg-sub" id="pg-sub">Gemini AI · Responses are informational only</span>
+    </div>
+    <div class="tb-right">
+      <div class="alert-b">🔔<span>2</span></div>
+      <button class="clr-btn" onclick="clearChat()">✚ New Chat</button>
+      <div class="tb-time" id="live-clock"></div>
+    </div>
+  </header>
+
+  <section id="tab-chat" class="tab-content active">
+    <div class="messages" id="messages"></div>
+    <div class="typing-row" id="typing-row" style="display:none">
+      <div class="t-dots"><span></span><span></span><span></span></div>
+      <span class="t-lbl">HealthAgent is analyzing...</span>
+    </div>
+    <div class="input-bar">
+      <div class="input-wrap">
+        <textarea id="user-input" placeholder="Describe your symptoms or ask a health question..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" onclick="sendMessage()" title="Send">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <p class="inp-hint"><kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+    </div>
+  </section>
+
+  <section id="tab-profile" class="tab-content">
+    <div class="data-grid">
+      <div class="data-card full-w profile-hero">
+        <div class="prof-av">RP</div>
+        <div class="prof-dets">
+          <h2>Rutuja Pande</h2>
+          <p class="prof-sub">Patient since March 2019 · Primary Care</p>
+          <div class="prof-tags">
+            <span class="tag t-red">Type 2 Diabetes</span>
+            <span class="tag t-yel">Hypertension</span>
+            <span class="tag t-grn">Asthma (Mild)</span>
+          </div>
+        </div>
+        <button class="ai-btn" onclick="sq('Give me a complete health summary for Rutuja Pande: 47F, T2DM, hypertension, hyperlipidemia, mild asthma, HbA1c 7.2%, BP 128/82.')">🤖 Ask AI About Patient</button>
+      </div>
+      <div class="data-card">
+        <h3 class="card-title">Personal Information</h3>
+        <table class="info-table">
+          <tr><td>Date of Birth</td><td>March 14, 1978</td></tr>
+          <tr><td>Age</td><td>47 years</td></tr>
+          <tr><td>Gender</td><td>Female</td></tr>
+          <tr><td>Blood Type</td><td><strong class="hl">O+</strong></td></tr>
+          <tr><td>Height</td><td>5'11" (180 cm)</td></tr>
+          <tr><td>Weight</td><td>182 lbs (82.5 kg)</td></tr>
+          <tr><td>BMI</td><td>25.4 <span class="bmi-t">Normal</span></td></tr>
+          <tr><td>Insurance</td><td>BlueCross BlueShield</td></tr>
+          <tr><td>Policy No.</td><td>BCBS-IL-449201</td></tr>
+        </table>
+      </div>
+      <div class="data-card">
+        <h3 class="card-title">Allergies <span class="al-warn">⚠️ 3 Known</span></h3>
+        <div class="al-list">
+          <div class="al-item"><span class="sev-dot r"></span><div><strong>Penicillin</strong><p>Severe – Anaphylaxis risk</p></div></div>
+          <div class="al-item"><span class="sev-dot y"></span><div><strong>Sulfa Drugs</strong><p>Moderate – Skin rash, hives</p></div></div>
+          <div class="al-item"><span class="sev-dot g"></span><div><strong>Latex</strong><p>Mild – Contact dermatitis</p></div></div>
+        </div>
+        <h3 class="card-title" style="margin-top:18px">Lifestyle</h3>
+        <table class="info-table">
+          <tr><td>Smoking</td><td><span class="no-t">Non-Smoker</span></td></tr>
+          <tr><td>Alcohol</td><td>Occasional (social)</td></tr>
+          <tr><td>Exercise</td><td>3x/week – walking, gym</td></tr>
+          <tr><td>Diet</td><td>Low-carb, diabetic-friendly</td></tr>
+          <tr><td>Sleep</td><td>6–7 hours/night</td></tr>
+          <tr><td>Occupation</td><td>Software Engineer (sedentary)</td></tr>
+        </table>
+      </div>
+      <div class="data-card">
+        <h3 class="card-title">Family History</h3>
+        <table class="info-table">
+          <tr><td>Father</td><td>T2DM, Heart Disease (dec., 71)</td></tr>
+          <tr><td>Mother</td><td>Hypertension, Osteoporosis</td></tr>
+          <tr><td>Brother</td><td>Type 2 Diabetes</td></tr>
+          <tr><td>Maternal Uncle</td><td>Colon cancer (age 58)</td></tr>
+        </table>
+      </div>
+      <div class="data-card">
+        <h3 class="card-title">Contact &amp; Emergency</h3>
+        <table class="info-table">
+          <tr><td>Phone</td><td>+1 (555) 824-3190</td></tr>
+          <tr><td>Email</td><td>rutuja.pande@example.com</td></tr>
+          <tr><td>Address</td><td>48 Oak Lane, Springfield, IL</td></tr>
+          <tr><td>Emergency</td><td>Rahul Pande (Husband)</td></tr>
+          <tr><td>Em. Phone</td><td>+1 (555) 824-3191</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-records" class="tab-content">
+    <div class="data-grid">
+      <div class="data-card full-w">
+        <h3 class="card-title">Active Diagnoses</h3>
+        <div class="dx-list">
+          <div class="dx-item"><div class="dx-ic" style="background:#fee2e2;color:#dc2626">DM</div><div class="dx-bd"><strong>Type 2 Diabetes Mellitus</strong><p>ICD-10: E11.9 · Diagnosed June 2015 · Metformin 500mg BID + lifestyle</p></div><span class="ac-tag">Active</span></div>
+          <div class="dx-item"><div class="dx-ic" style="background:#fef3c7;color:#d97706">HTN</div><div class="dx-bd"><strong>Essential Hypertension</strong><p>ICD-10: I10 · Diagnosed Jan 2018 · Lisinopril 10mg QD</p></div><span class="ac-tag">Active</span></div>
+          <div class="dx-item"><div class="dx-ic" style="background:#d1fae5;color:#059669">AST</div><div class="dx-bd"><strong>Mild Intermittent Asthma</strong><p>ICD-10: J45.20 · Childhood onset · Albuterol PRN inhaler only</p></div><span class="mo-tag">Monitored</span></div>
+          <div class="dx-item"><div class="dx-ic" style="background:#e0e7ff;color:#4338ca">HLD</div><div class="dx-bd"><strong>Hyperlipidemia</strong><p>ICD-10: E78.5 · Diagnosed March 2019 · Atorvastatin 20mg QD</p></div><span class="ac-tag">Active</span></div>
+        </div>
+      </div>
+      <div class="data-card full-w">
+        <h3 class="card-title">Recent Lab Results</h3>
+        <table class="lab-t">
+          <thead><tr><th>Test</th><th>Result</th><th>Normal Range</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>
+            <tr><td>HbA1c</td><td><strong>7.2%</strong></td><td>4.0–5.6%</td><td><span class="lb-hi">High</span></td><td>Nov 2024</td></tr>
+            <tr><td>Fasting Glucose</td><td><strong>138 mg/dL</strong></td><td>70–100 mg/dL</td><td><span class="lb-hi">High</span></td><td>Nov 2024</td></tr>
+            <tr><td>Total Cholesterol</td><td><strong>192 mg/dL</strong></td><td>&lt;200 mg/dL</td><td><span class="lb-no">Normal</span></td><td>Nov 2024</td></tr>
+            <tr><td>LDL</td><td><strong>108 mg/dL</strong></td><td>&lt;100 mg/dL</td><td><span class="lb-bo">Borderline</span></td><td>Nov 2024</td></tr>
+            <tr><td>HDL</td><td><strong>52 mg/dL</strong></td><td>&gt;40 mg/dL</td><td><span class="lb-no">Normal</span></td><td>Nov 2024</td></tr>
+            <tr><td>Creatinine</td><td><strong>1.0 mg/dL</strong></td><td>0.7–1.2 mg/dL</td><td><span class="lb-no">Normal</span></td><td>Nov 2024</td></tr>
+            <tr><td>Blood Pressure</td><td><strong>128/82 mmHg</strong></td><td>&lt;120/80</td><td><span class="lb-bo">Borderline</span></td><td>Dec 2024</td></tr>
+            <tr><td>TSH (Thyroid)</td><td><strong>2.1 mIU/L</strong></td><td>0.4–4.0</td><td><span class="lb-no">Normal</span></td><td>Nov 2024</td></tr>
+            <tr><td>eGFR</td><td><strong>84 mL/min</strong></td><td>&gt;60 mL/min</td><td><span class="lb-no">Normal</span></td><td>Nov 2024</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="data-card">
+        <h3 class="card-title">Surgical History</h3>
+        <table class="info-table">
+          <tr><td>2004</td><td>Appendectomy (laparoscopic)</td></tr>
+          <tr><td>2011</td><td>Right knee arthroscopy</td></tr>
+          <tr><td>2020</td><td>Colonoscopy – 2 benign polyps removed</td></tr>
+        </table>
+      </div>
+      <div class="data-card">
+        <h3 class="card-title">Vaccinations</h3>
+        <table class="info-table">
+          <tr><td>Influenza</td><td>Oct 2024 ✓</td></tr>
+          <tr><td>COVID-19 Booster</td><td>Aug 2023 ✓</td></tr>
+          <tr><td>Pneumococcal</td><td>2022 ✓</td></tr>
+          <tr><td>Tetanus (Td)</td><td>2020 ✓</td></tr>
+          <tr><td>Shingles (Shingrix)</td><td><span class="due-t">Due 2025</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-meds" class="tab-content">
+    <div class="data-grid">
+      <div class="data-card full-w">
+        <div class="card-hdr">
+          <h3 class="card-title">Current Medications</h3>
+          <button class="ai-btn sm" onclick="sq('Explain all of Rutuja\'s medications: Metformin 500mg BID, Lisinopril 10mg QD, Atorvastatin 20mg QD, Albuterol PRN, Aspirin 81mg QD, Vitamin D3 2000IU – purpose, timing, side effects, and interactions.')">🤖 Ask AI About Meds</button>
+        </div>
+        <div class="med-grid">
+          <div class="med-card"><div class="med-ic" style="background:linear-gradient(135deg,#fee2e2,#fecaca)">💊</div><div class="med-info"><strong>Metformin HCl</strong><p>500mg · Twice daily</p><p>8:00 AM &amp; 8:00 PM</p><p class="med-for">For: Type 2 Diabetes</p></div><div class="med-rem"><span class="rd y"></span>Due: 8 PM</div></div>
+          <div class="med-card"><div class="med-ic" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">💊</div><div class="med-info"><strong>Lisinopril</strong><p>10mg · Once daily</p><p>Morning with breakfast</p><p class="med-for">For: Hypertension</p></div><div class="med-rem"><span class="rd g"></span>Taken ✓</div></div>
+          <div class="med-card"><div class="med-ic" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe)">💊</div><div class="med-info"><strong>Atorvastatin</strong><p>20mg · Once daily</p><p>Evening (with dinner)</p><p class="med-for">For: Hyperlipidemia</p></div><div class="med-rem"><span class="rd y"></span>Due: 9 PM</div></div>
+          <div class="med-card"><div class="med-ic" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)">💨</div><div class="med-info"><strong>Albuterol Inhaler</strong><p>90mcg/puff · As needed</p><p>PRN (rescue only)</p><p class="med-for">For: Asthma rescue</p></div><div class="med-rem"><span class="rd gr"></span>PRN</div></div>
+          <div class="med-card"><div class="med-ic" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">💊</div><div class="med-info"><strong>Aspirin (Low-dose)</strong><p>81mg · Once daily</p><p>Morning with Lisinopril</p><p class="med-for">For: CV Prevention</p></div><div class="med-rem"><span class="rd g"></span>Taken ✓</div></div>
+          <div class="med-card"><div class="med-ic" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0)">🌿</div><div class="med-info"><strong>Vitamin D3</strong><p>2000 IU · Once daily</p><p>With any meal</p><p class="med-for">For: Supplement</p></div><div class="med-rem"><span class="rd g"></span>Taken ✓</div></div>
+        </div>
+      </div>
+      <div class="data-card full-w">
+        <h3 class="card-title">Today's Medication Schedule</h3>
+        <div class="sch-tl">
+          <div class="sch-it done"><div class="sch-t">8:00 AM</div><div class="sch-p">Metformin 500mg + Lisinopril 10mg + Aspirin 81mg + Vitamin D3 2000IU</div><span class="sch-ck">✓ Taken</span></div>
+          <div class="sch-it done"><div class="sch-t">12:00 PM</div><div class="sch-p">Blood Glucose Check (target: &lt;140 mg/dL post-meal)</div><span class="sch-ck">✓ 138 mg/dL</span></div>
+          <div class="sch-it pending"><div class="sch-t">8:00 PM</div><div class="sch-p">Metformin 500mg (with dinner)</div><span class="sch-pe">⏰ Pending</span></div>
+          <div class="sch-it pending"><div class="sch-t">9:00 PM</div><div class="sch-p">Atorvastatin 20mg (with evening meal)</div><span class="sch-pe">⏰ Pending</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-appts" class="tab-content">
+    <div class="data-grid">
+      <div class="data-card full-w">
+        <div class="card-hdr">
+          <h3 class="card-title">Upcoming Appointments</h3>
+          <button class="ai-btn sm" onclick="sq('Help me prepare questions for my endocrinology appointment on Jan 14 with Dr. Priya Sharma for HbA1c review. My current HbA1c is 7.2%.')">🤖 Prepare with AI</button>
+        </div>
+        <div class="appt-list">
+          <div class="appt-card urg"><div class="appt-dt"><span class="appt-day">14</span><span class="appt-mo">JAN</span></div><div class="appt-bd"><strong>Endocrinologist – Dr. Priya Sharma</strong><p>📍 Springfield Diabetes &amp; Endocrine Center, Suite 302</p><p>⏰ 2:30 PM · 45-min consultation · HbA1c review, medication adjustment</p></div><span class="ap-st ap-up">In 3 Days</span></div>
+          <div class="appt-card"><div class="appt-dt"><span class="appt-day">28</span><span class="appt-mo">JAN</span></div><div class="appt-bd"><strong>Primary Care – Dr. Marcus Johnson</strong><p>📍 Springfield Family Health Clinic</p><p>⏰ 10:00 AM · Annual physical + BP check · Fasting required</p></div><span class="ap-st ap-sc">Scheduled</span></div>
+          <div class="appt-card"><div class="appt-dt"><span class="appt-day">12</span><span class="appt-mo">FEB</span></div><div class="appt-bd"><strong>Ophthalmology – Dr. Linda Chen</strong><p>📍 Midwest Eye Associates</p><p>⏰ 11:30 AM · Diabetic eye exam · Dilation expected</p></div><span class="ap-st ap-sc">Scheduled</span></div>
+          <div class="appt-card"><div class="appt-dt"><span class="appt-day">05</span><span class="appt-mo">MAR</span></div><div class="appt-bd"><strong>Lab Work – Quest Diagnostics</strong><p>📍 1400 Medical Center Drive, Lab B</p><p>⏰ 7:30 AM · Full metabolic panel, HbA1c, lipids · Fast 8–10hrs</p></div><span class="ap-st ap-sc">Scheduled</span></div>
+        </div>
+      </div>
+      <div class="data-card">
+        <h3 class="card-title">Care Team</h3>
+        <div class="ct-list">
+          <div class="ct-mem"><div class="ct-av" style="background:#dbeafe;color:#1e40af">MJ</div><div><strong>Dr. Marcus Johnson</strong><p>Primary Care Physician</p><p class="ct-ph">📞 (555) 200-1100</p></div></div>
+          <div class="ct-mem"><div class="ct-av" style="background:#fce7f3;color:#9d174d">PS</div><div><strong>Dr. Priya Sharma</strong><p>Endocrinologist</p><p class="ct-ph">📞 (555) 300-2201</p></div></div>
+          <div class="ct-mem"><div class="ct-av" style="background:#dcfce7;color:#14532d">LC</div><div><strong>Dr. Linda Chen</strong><p>Ophthalmologist</p><p class="ct-ph">📞 (555) 400-3310</p></div></div>
+          <div class="ct-mem"><div class="ct-av" style="background:#fef9c3;color:#713f12">Rx</div><div><strong>CVS Pharmacy</strong><p>Primary Pharmacist</p><p class="ct-ph">📞 (555) 124-5500</p></div></div>
+        </div>
+      </div>
+      <div class="data-card">
+        <h3 class="card-title">Past Visits (2024)</h3>
+        <table class="info-table">
+          <tr><td>Nov 15</td><td>Lab work – HbA1c 7.2%</td></tr>
+          <tr><td>Oct 3</td><td>Primary Care – flu shot + BP</td></tr>
+          <tr><td>Aug 20</td><td>Endocrinology – med review, stable</td></tr>
+          <tr><td>May 7</td><td>Eye exam – no retinopathy</td></tr>
+          <tr><td>Feb 12</td><td>Annual physical – overall stable</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-ov" id="pt-modal" onclick="hideModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3>Switch Patient</h3>
+    <div class="pt-list">
+      <div class="pt-li ap" onclick="selPat('RP', 'Rutuja Pande')"><div class="pl-av">RP</div><div><strong>Rutuja Pande</strong><p>T2DM, Hypertension, Asthma</p></div><span class="ck-mk">✓</span></div>
+      <div class="pt-li" onclick="selPat('AW', 'Avanti Wankhade')"><div class="pl-av" style="background:linear-gradient(135deg,#9d174d,#db2777)">AW</div><div><strong>Avanti Wankhade</strong><p>Migraine, Anxiety Disorder</p></div></div>
+      <div class="pt-li" onclick="selPat('AH', 'Aakash Harne')"><div class="pl-av" style="background:linear-gradient(135deg,#1e40af,#3b82f6)">AH</div><div><strong>Aakash Harne</strong><p>COPD, Heart Failure Stage II</p></div></div>
+      <div class="pt-li" onclick="selPat('SB', 'Swaraj Bobade')"><div class="pl-av" style="background:linear-gradient(135deg,#065f46,#34d399)">SB</div><div><strong>Swaraj Bobade</strong><p>Hypertension, Type 2 Diabetes</p></div></div>
+    </div>
+    <button class="modal-cls" onclick="hideModal()">Close</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
